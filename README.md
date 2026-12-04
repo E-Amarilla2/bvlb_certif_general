@@ -1,1 +1,1 @@
-1. Acordarse de añadir el ".pem" antes de ejecutarlo. 
+1. Acordarse de añadir el ".ini" antes de ejecutarlo. 
