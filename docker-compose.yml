@@ -12,8 +12,7 @@ services:
     networks:
       - keycloak-network
     depends_on:
-      certbot:
-        condition: service_completed_successfully
+      - certbot
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
       interval: 30s
