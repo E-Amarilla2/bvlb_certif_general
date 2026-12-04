@@ -11,6 +11,8 @@ services:
       - ./certs/conf:/etc/letsencrypt:ro
     networks:
       - keycloak-network
+      - bvlb_principal_web_network
+      - bvlb_keycloak_api_network
     depends_on:
       - certbot
     healthcheck:
@@ -29,6 +31,7 @@ services:
       - ./certs/secrets/cloudflare.ini:/etc/letsencrypt/secrets/cloudflare.ini:ro
     networks:
       - keycloak-network
+      - bvlb_keycloak_api_network
     command: >
       certonly
       --dns-cloudflare
@@ -40,7 +43,13 @@ services:
       --no-eff-email
       --non-interactive
       -d login.bomberosvoluntarioslb.com
+      -d bomberosvoluntarioslb.com
+      -d apikeycloak.bomberosvoluntarioslb.com
 
 networks:
   keycloak-network:
+    external: true
+  bvlb_principal_web_network:
+    external: true
+  bvlb_keycloak_api_network:
     external: true
