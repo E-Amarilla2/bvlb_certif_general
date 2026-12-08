@@ -12,6 +12,7 @@ services:
     networks:
       - keycloak-network
       - bvlb_principal_web_network
+      - bvlb_gestion_web_network
       - bvlb_keycloak_api_network
     depends_on:
       - certbot
@@ -45,11 +46,15 @@ services:
       -d login.bomberosvoluntarioslb.com
       -d bomberosvoluntarioslb.com
       -d apikeycloak.bomberosvoluntarioslb.com
+      -d apigestion.bomberosvoluntarioslb.com
+      -d gestion.bomberosvoluntarioslb.com
 
 networks:
   keycloak-network:
     external: true
   bvlb_principal_web_network:
+    external: true
+  bvlb_gestion_web_network:
     external: true
   bvlb_keycloak_api_network:
     external: true
